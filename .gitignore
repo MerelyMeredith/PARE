@@ -25,6 +25,17 @@
 /dialogue.txt
 /strings.json
 
-#key and settings local from the launcher
+# Key and settings local from the launcher
 *.keystore
-android.json 
+android.json
+
+# Build output and generated APKs
+/android-build/
+*.apk
+
+# Telemetry exports (datos de prueba)
+/progreso_*.csv
+
+# Scripts temporales de extraccion
+/extraer_docx.py
+

@@ -1,360 +1,105 @@
+## ============================================================================
+## PARE | FASE 2 = S1: TUTORIAL INTRODUCCIÓN A AURA+
+## ============================================================================
+## Diálogos nuevos del documento: SCRIP S1-S6_nuevos dialogos.docx
+## Objetivo: Presentar el programa, sensibilizar y establecer vínculo.
+## ============================================================================
+
 label Fase2:
-    # 1
-    "En esta ocasión, guiaras a [NombreGuia] durante un día. Toma las decisiones que le ayuden a resolver de mejor manera sus problemas."
-    #READ: texto inutilizado "En la siguiente sección podrás seleccionar entre varías respuestas, para conocerlas, solo presiona sobre cada opción que aparecerá en el menú de la derecha, cuando las conozcas, entonces das click en la palomita correspondiente a tu selección."
+    # Introducción - bienvenida (vista aérea)
+    scene bg vista_aerea with fade
+    narrator "AURA+ sube de nivel, cuida tu mente."
 
-    # 2
-    # scene bg salon
-    # show c enojar
-    c "..."
+    show geo at pos_cen_pop
+    geo "¡Hola! Te damos la bienvenida al programa digital de acompañamiento preventivo para el riesgo suicida en adolescentes AURA plus (+), este espacio pensado para ayudarte a fortalecer tu bienestar psicológico y potenciar tus virtudes."
+    geo "Yo soy Geo y seré tu guía a lo largo de este programa."
 
-    # 3
-    # show c triste
-    c "Eh! ¿Qué que me pasa? EI día de hoy nuestro maestro de ciencias naturales, nos encargó un trabajo para eI fin de semana... Pero solo nos encargó ese trabajo a 5 alumnos, es un trabajo muy complicado, ni siquiera se puede resolver usando el libro de texto."
+    # Actividad 1: Tarjeta digital de presentación
+    scene bg salon_clases with fade
+    show geo at pos_cen
+    geo "Comenzaremos creando tu tarjeta digital de presentación. Escribe tu nombre y comparte cómo te gustaría que los demás te identifiquen en la comunidad AURA+."
 
-    # 4
-    c "¿por qué a nosotros 5? Parece que se acerca un concurso de ciencias el mes que entra y es tarea extra para los que tenemos 8.5 de promedio para arriba. No sé qué pensar:"
-    menu:
-        "¿por qué a nosotros 5? pese a mi 8.5 de promedio?"
+    $ s1_tarjeta_identificacion = renpy.input("Ingresa tu nombre aquí:", default="", length=25)
+    if not s1_tarjeta_identificacion.strip():
+        $ s1_tarjeta_identificacion = "Participante"
 
-        "Mis padres creerán que voy mal y me castigaran el fin de semana, como si no fuera suficiente.":
-            pass  
-        "Tengo que hacer ese trabajo imposible para no reprobar y bajar mi promedio, quizá lo que quiere el maestro es que reprueben el máximo posible.":
-            pass  
-        "Las opciones anteriores.":
-            pass
-    
-    # 3
-    # show c enojar
-    menu:
-        c "No es justo, ya no sé qué hacer."
+    $ guardar_perfil_jugador(s1_tarjeta_identificacion, 2)
 
-        "Tienes razón.":
-            # 3a
-            # show c decidirse
-            c "No puedo seguirme indignando..."  
-        "Relajarse y luego pensar de nuevo.":
-            pass
-    
-    # 3b
-    # show c piensa
-    c "Se me olvidaba que la tenía... la libreta de notas de mi taller de afrontamiento de problemas."
+    # Pizarrón con el nombre
+    scene bg pizarron with fade
+    call screen pizarron_nombre_screen
 
-    # 3bb
-    # show c explicar
-    c "Dice que el primer paso es la orientación que le damos al problema... umm..."
-    menu:
-        c "Entonces lo puedo ver como:"
+    scene bg salon_clases with fade
+    show geo at pos_cen_hop
+    geo "¡Excelente! Tu tarjeta ya forma parte del muro del grupo."
 
-        "Mis padres creerán que voy mal y me castigaran el fin de semana, como si no fuera suficiente.":
-            # show c calma
-            c "podria demostrarles mi calificacion y que es algo especial solo para los 5... "
-
-        "Tengo que hacer ese trabajo imposible para no reprobar y bajar mi promedio, quizá lo que quiere el maestro es que reprueben el máximo posible.":
-            # show c calma
-            c "Cuando nos dio el trabajo el profesor parecia sonreir, dudo que sea serio, Deberia de pensarlo..."
-
-        "Las opciones anteriores.":
-            # show c calma
-            c "Tengo que calmarme, puedo hablar con mis padres, tengo una buena calificacion y el profesor parecia sonreir casualmente envez de su formalidad recurrente..."
-
-        "Quizá el maestro quiere conocer nuestras capacidades.":
-            pass
-    
-    # 3c
-    # show c decidirse
-    c "Le demostraré que no me detendré con el hecho de que la información no viene en el libro de texto."
-
-    # 4
-    # show c piensa
-    c "Ah! Son tantos problemas a vencer, entre mis padres enojados, si repruebo, si no hago el trabajo y no voy al concurso!!!"
+    # Actividad 2: Metas
+    show geo at pos_cen
+    geo "Todo proyecto requiere de nuestra voluntad y motivación. ¿Qué te impulsó a unirte al programa AURA+ y qué esperas de esta experiencia?"
 
     menu:
-        c "Cuál problema es en el que me debería de concentrar?"
+        "Aprender a manejar el estrés o emociones difíciles":
+            $ registrar_telemetry("S1_METAS", "Aprender a manejar el estrés o emociones difíciles", "asertividad", +2, 5.0)
+            geo "Entendido. Manejar el estrés es una de nuestras metas principales."
+        "Conocerme mejor y valorar mis fortalezas":
+            $ registrar_telemetry("S1_METAS", "Conocerme mejor y valorar mis fortalezas", "amabilidad", +2, 5.0)
+            geo "Conocerte mejor es el primer paso para sentirte bien contigo mismo."
+        "Conectar con otros adolescentes y saber cómo pedir ayuda":
+            $ registrar_telemetry("S1_METAS", "Conectar con otros adolescentes y saber cómo pedir ayuda", "amabilidad", +3, 5.0)
+            geo "Pedir ayuda cuando lo necesites es una fortaleza, no una debilidad."
 
-        "Evitar que se enojen tus padres.":
-            # 4a
-            # show c decepcion
-            c "Les explicaré que es trabajo extra para prepararme e ir al concurso... Pero ¿qué pasa con el trabajo que hay que hacer?"
+    geo "Tus respuestas quedarán registradas en tu Guía Digital del Participante para recordar tu punto de partida."
 
-        "No reprobar.":
-            # 4b
-            # show c decepcion
-            c "No creo reprobar por no hacer esa tarea. ¿Entonces qué hago?"
+    # Actividad 3: Tres ejes centrales
+    show geo at pos_cen
+    geo "AURA+ se basa en la psicología positiva y busca potenciar tu bienestar a través de tres ejes centrales:"
+    geo "1. Aprender a valorarte, reconocer tus capacidades y proponerte metas optimistas."
+    geo "2. Desarrollar herramientas para afrontar problemas y disfrutar de experiencias positivas."
+    geo "3. Fortalecer tus relaciones, servir a los demás y saber pedir ayuda cuando la necesites."
 
-        "No ir al concurso.":
-            # 4c
-            # show c decepcion
-            c "Para ir al concurso... Tengo que hacer el trabajo."
+    show geo at pos_cen_hop
+    geo "Además, en cada sesión practicaremos ejercicios de respiración y relajación para ayudarte a regular tu cuerpo y calmar tu mente."
 
-        "Hacer el trabajo.":
-            # 4d
-            pass
-    
-    #READ: me salte 4d por su trivialidad
-
-    # 5
-    # show c leer
-    c "Umm. ¿Qué dice mi libreta de notas acerca de esto? A claro, el paso que sigue es definir el problema. En este caso... ¿cuál es el problema?"
-    menu:
-        c "¿cuál es el problema?"
-
-        "No ir al concurso.":
-            # 5a
-            # show c decidirse
-            c "Pero antes tengo que resolver otras situaciones..."  
-        "Encontrar la información para hacer la tarea.":
-            pass
-
-    # 5b
-    # show c piensa
-    c "Claró primero debo de buscar otros lugares donde encontrar la información necesaria para hacer la tarea. ¿Dónde encontraré la información?"
+    # Actividad 4: Compromisos de grupo
+    show geo at pos_cen
+    geo "Para que este programa sea un espacio seguro para todos, estableceremos compromisos de grupo:"
+    geo "Respeto: Valorar las opiniones y vivencias de los demás sin juzgar."
+    geo "Confidencialidad: Lo compartido dentro de la comunidad se mantiene protegido."
+    geo "Asistencia y Práctica: Compromiso de realizar las actividades y poner en práctica los ejercicios."
 
     menu:
-        c "¿Dónde encontraré la información?"
+        "Acepto los acuerdos y firmo mi compromiso con el grupo AURA+.":
+            $ registrar_telemetry("S1_ACUERDOS", "Acepto los acuerdos", "asertividad", +2, 5.0)
+            geo "Gracias por tu compromiso."
 
-        "Hay muchos sitios.":
-            # 5c
-            # show c piensa
-            menu:
-                c "Si son tantos donde se podría encontrar, es difícil decidir." 
+    # Actividad 5: Respiración Natural Completa + minijuego 4x4
+    scene bg jardin with fade
+    show geo at pos_cen_hop
+    geo "Para cerrar la sesión, realizaremos una pausa activa: la Respiración Natural Completa para reducir tensiones fisiológicas."
 
-                "Revisar libreta para resolver problemas.":
-                    # 5e
-                    c "En la libreta dice que 10 que sigue es..."  
-                "Hacer una lista.":
-                    pass
-        "Hacer una lista.":
-            pass
-    
-    # 5d
-    # show c decidirse
-    c "Claro! EI siguiente paso para resolver problemas es generar una lista de alternativas..."
+    call flujo_cuadrado_4x4_desde_fase
 
-    # 6
-    # show c sonreir
-    c "Bien, ya escribí una lista de donde podría encontrar la información que necesito: biblioteca de la escuela, biblioteca pública, internet, enciclopedia de mi casa, preguntarle a un experto, puesto de revistas, librería..."
+    geo "¡Muy bien! Has practicado la respiración en cuadro."
 
-    # 7
-    c "No me alcanzara el fin de semana para revisar todos los lugares."
-    menu:
-        c "¿Qué hago?"
+    # Actividad 6: Frasco de Pensamientos Positivos
+    scene bg salon_clases with fade
+    show geo at pos_cen_pop
+    geo "Tu tarea de esta semana es el frasco de Pensamientos Positivos. Escribe tres frases positivas que te sean útiles para recordar aspectos valiosos de tu vida."
 
-        "Debería revisar todas.":
-            # 7a
-            # show c decidirse
-            c "Si, pero..."  
-        "Elegir las opciones más adecuadas.":
-            pass
-    
-    # 7b
-    # show c calma
-    c "Sigue elegir la opción u opciones más adecuadas."
-    menu:
-        c "¿Cómo tomo una decisión?"
+    $ s1_frase1 = renpy.input("Frase positiva 1:", default="", length=50)
+    $ s1_frase2 = renpy.input("Frase positiva 2:", default="", length=50)
+    $ s1_frase3 = renpy.input("Frase positiva 3:", default="", length=50)
 
-        "A la suerte.":
-            # 7c
-            # show c feliz
-            c "Hago papelitos con el nombre de cada opción en cada uno, luego doblo los papeles, luego que mi hermanita seleccione dos papelitos. Si todo sale bien tendré suerte y en cualquiera de esos lugares, encontraré la información."
+    $ guardar_frases_urna(s1_frase1, s1_frase2, s1_frase3)
 
-            # 7cc
-            # show c sorpresa
-            c "iUn momento! ¿y si no está la información ahí? Es una situación seria, iNo puedo arriesgar mis estudios en un juego de azar!"
+    show geo at pos_cen_hop
+    geo "¡Excelente trabajo! Has completado la primera sesión. Tus frases quedarán guardadas en tu frasco digital para leerlas durante la semana."
+    geo "Nos vemos en la sesión 2 para seguir fortaleciendo tu bienestar."
 
-        "Según las ganas que tenga el fin de semana.":
-            # 7d
-            # show c leer
-            c "Creo que debería encontrar otra opción... ¿Qué tal si no tengo ganas de hacer nada?"
+    # Cierre: leyenda
+    narrator "AURA+ sube de nivel, cuida tu mente."
 
-        "Hacer una lista de ventajas y desventajas de cada opción.":
-            pass
-    
-    # 7e
-    # show c callar
-    c "Bien, ahora contaré las ventajas y desventajas... cual son ventajas importantes y cuales desventajas definitivamente descalifican las opciones... veamos... No conozco a ningún experto además del profesor y él no me hará la tarea..."
+    $ guardar_perfil_jugador(s1_tarjeta_identificacion, 2)
+    $ exportar_progreso_csv()
 
-    # 8
-    # show c feliz
-    c "Bien al final elegí... internet, biblioteca pública y biblioteca de la escuela son las que me dieron más ventajas y además ventajas muy buenas."
-    menu:
-        c "A cual iré solo tendré tiempo de ir a dos lugares..."
-
-        "Biblioteca pública y biblioteca de la escuela.":
-            # 8a
-            # show c feliz
-            c "He entregado el trabajo y me saque un 9.5 de calificación. De acuerdo con las notas de resolución de problemas, el último paso es la evaluación... ¿Creo que puedo mejorar los resultados cambiando el proceso? ¿Funcionó el método que use?"
-
-        "Biblioteca de la escuela e Internet.":
-            # 8b
-            # show c leer
-            c "Umm... el método funcionó pues me saque un 9.5 pero si hubiera encontrado más información seguramente me hubiera sacado un 10... Quizá para la próxima debería encontrar una forma que facilite poder visitar 3 lugares en vez de dos."
-
-        "Internet y biblioteca pública":
-            pass
-
-    # 9
-    # show c feliz
-    c "Vaya, ha sido un reto complicado pero aprendí mucho venciéndolo... iEspero que tu también!"
-
-    # 10
-    # show c apuntaDerecha at left
-    # show fase2grafico1 at right
-    c "Los pasos que vimos fueron:"
-    c "-Generación de alternativas. -Evaluar los resultados finales. -La orientación que es transformar el problema en un reto. -Decidir cuál o cuáles opciones me ayudaran a resolver el problema. -Encontrar el problema a resolver. -Poner en práctica la solución."
-
-    # 11
-    # hide fase2grafico1
-    # show c triste at center
-    c "Ummm... creo que ese no era el orden..."
-
-label eleccion11_1_start:
-    menu:
-        c "¿cuál será eI primer paso?"
-
-        "Generación de alternativas.":
-            # 11a
-            # show c decepcion
-            c "Umm... creo que no es... probemos de nuevo."
-            jump eleccion11_1_start
-
-        "Evaluar los resultados finales.":
-            # 11a
-            # show c decepcion
-            c "Umm... creo que no es... probemos de nuevo."
-            jump eleccion11_1_start
-
-        "La orientación que es transformar el problema en un reto.":
-            # 11b
-            jump eleccion11_1_final
-
-        "Decidir cuál o cuáles opciones me ayudaran a resolver el problema.":
-            # 11a
-            # show c decepcion
-            c "Umm... creo que no es... probemos de nuevo."
-            jump eleccion11_1_start
-
-label eleccion11_1_final:
-    # 11b
-    # show c feliz
-    c "Gracias!!! Si ahora recuerdo ese era el primer paso."
-
-label eleccion11_2_start:
-    menu:
-        c "El segundo era..."
-
-        "Generación de alternativas.":
-            # 11c
-            # show c decepcion
-            c "Umm... creo que no es... probemos de nuevo."
-            jump eleccion11_2_start
-
-        "Evaluar los resultados finales.":
-            # 11c
-            # show c decepcion
-            c "Umm... creo que no es... probemos de nuevo."
-            jump eleccion11_2_start
-
-        "Decidir cuál o cuáles opciones me ayudaran a resolver el problema.":
-            # 11c
-            # show c decepcion
-            c "Umm... creo que no es... probemos de nuevo."
-            jump eleccion11_2_start
-
-        "Encontrar el problema a resolver.":
-            # 11d
-            jump eleccion11_2_final
-
-label eleccion11_2_final:
-    # 11d
-    # show c sonreir
-    c "Cierto!"
-
-label eleccion11_3_start:
-    menu:
-        c "El tercerooo???..."
-
-        "Generación de alternativas.":
-            # 11f
-            jump eleccion11_3_final
-
-        "Evaluar los resultados finales.":
-            # 11e
-            # show c decepcion
-            c "Umm... creo que no es... probemos de nuevo."
-            jump eleccion11_3_start
-
-        "Decidir cuál o cuáles opciones me ayudaran a resolver el problema.":
-            # 11e
-            # show c decepcion
-            c "Umm... creo que no es... probemos de nuevo."
-            jump eleccion11_3_start
-
-        "Poner en práctica la solución.":
-            # 11e
-            # show c decepcion
-            c "Umm... creo que no es... probemos de nuevo."
-            jump eleccion11_3_start
-
-label eleccion11_3_final:
-    # 11f
-    # show c sonreir
-    c "Tienes razón, este es."
-
-label eleccion11_4_start:
-    menu:
-        c "¿EI cuarto será?"
-
-        "Evaluar los resultados finales.":
-            # 11g
-            # show c decepcion
-            c "Umm... creo que no es... probemos de nuevo."
-            jump eleccion11_4_start
-
-        "Decidir cuál o cuáles opciones me ayudaran a resolver el problema.":
-            # 11h
-            jump eleccion11_4_final
-
-        "Poner en práctica la solución.":
-            # 11g
-            # show c decepcion
-            c "Umm... creo que no es... probemos de nuevo."
-            jump eleccion11_4_start
-
-label eleccion11_4_final:
-    # 11h
-    # show c sonreir
-    c "Si! Decidir cómo resolver el problema!"
-
-label eleccion11_5_start:
-    menu:
-        c "¿Que seguía?"
-
-        "Evaluar los resultados finales.":
-            # 11i
-            # show c decepcion
-            c "Umm... creo que no es... probemos de nuevo."
-            jump eleccion11_5_start
-
-        "Poner en práctica la solución.":
-            pass
-    
-    # 11j
-    # show c apuntaDerecha at left
-    c "Claro! Bien, ahora sabemos que al final quedaría así:"
-
-    # 12
-    # show fase2grafico2 at right
-    c "Los pasos que vimos fueron:"
-    c "1-La orientación que.es transformar el problema en un reto. 2-Encontrar el problema a resolver. 3-Generación de alternativas de respuesta. 4-Decidir cuál o cuáles opciones me ayudaran a resolver el problema. 5-Poner en práctica la solución. 6-Evaluar los resultados finales."
-
-    # 13
-    # hide fase2grafico2
-    # show c calma at center
-    c "Vaya, ha sido un proceso intenso, Muchas gracias por acompañarme este día."
-
-    # 14
-    # show c sonreir
-    c "Te espero en la próxima. Hasta luego!!!"
-
-    jump Finale2
+    jump Menu

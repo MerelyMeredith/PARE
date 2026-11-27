@@ -1,232 +1,90 @@
+## ============================================================================
+## PARE | FASE 6 = S5: GIRO DE 180 GRADOS (CRECIMIENTO PERSONAL)
+## ============================================================================
+## Diálogos nuevos del documento: SCRIP S1-S6_nuevos dialogos.docx
+## ============================================================================
+
 label Fase6:
-    # 1
-    # scene bg Cama
-    # show c durmiendo
-    "Y así Ygritte se fue a dormir sintiéndose satisfecha por un día lleno de retos enfrentados."
+    $ guardar_perfil_jugador(perfil_nombre, 6)
 
-    # 2
-    "Durante el sueño empezó a sentir que una persona conocida se aparecía"
-    "Siento que la conozco pensaba Ygritte."
+    # Bienvenida
+    scene bg vista_aerea with fade
+    narrator "AURA+ sube de nivel, cuida tu mente."
+    scene bg salon_clases with fade
+    show geo at pos_cen_pop
+    geo "¡Te damos la bienvenida a la Sesión 5 de AURA+! Hoy exploraremos el crecimiento personal mediante la dinámica Giro de 180 grados, aprendiendo a transformar hábitos o pensamientos que no te ayudan en actitudes positivas."
 
-    # 3
-    # scene bg void
-    # show eee forma0
-    "Pero no sabía si era familiar, amigo o compañera de la escuela. Se sentía como esas personas que quizá no sean tan cercanas pero que estaría bien tener una buena relación con ellas."
+    # Relajación progresiva
+    show geo at pos_cen
+    geo "Para iniciar con mente abierta, realizaremos nuestra pausa de Relajación Progresiva."
+    scene bg jardin with fade
+    narrator "Manos, brazos, cabeza, ojos, boca, hombros, estómago, piernas y pies... tensiona... ahora relaja."
+    show geo at pos_cen_hop
+    geo "Disfruta de esta sensación de tranquilidad."
 
-    # 4
-    # show eee forma1
-    c "Entonces esa silueta apenas perceptible se va haciendo verde como una masa sin forma..."
+    # Revisión de plan de metas
+    scene bg salon_clases with fade
+    show geo at pos_cen
+    geo "En la sesión anterior diseñaste un plan para tu meta a corto plazo. ¿Cómo te sentiste al realizar los primeros pasos durante la semana?"
+    menu:
+        "Avancé y me sentí satisfecho con mis logros.":
+            $ registrar_telemetry("S5_PLAN", "Avancé satisfecho", "asertividad", +2, 5.0)
+            geo "¡Excelente trabajo! Reconocer y celebrar tus propios logros fortalece tu confianza."
+        "Encontré obstáculos, pero ajusté mi plan.":
+            $ registrar_telemetry("S5_PLAN", "Ajusté mi plan", "asertividad", +3, 5.0)
+            geo "¡Eso es resiliencia en acción! Ajustar tu estrategia es una habilidad valiosísima."
+        "Me costó empezar, pero volveré a intentarlo.":
+            $ registrar_telemetry("S5_PLAN", "Volveré a intentarlo", "amabilidad", +2, 5.0)
+            geo "¡Tu disposición a volver a intentarlo es lo más importante!"
 
-    # 5
-    # hide eee 
-    c "Sobrevive a la agresión."
+    show geo at pos_cen_hop
+    geo "Sin importar en qué punto del camino te encuentres hoy, lo fundamental es que continúas aquí cuidando de ti."
 
-    # 6
-    # show eee
-    eee "Hola Ygritte te has portado muy mal...\n"
-    extend "He venido a vengarme."
+    # Giro de 180°
+    show geo at pos_cen
+    geo "Transformar lo que no nos gusta requiere determinación. En la actividad Giro de 180 grados, identifica un aspecto que deseas cambiar y la actitud positiva opuesta."
+    menu:
+        "Dejar mis tareas para el último momento":
+            $ s5_giro = "Planificar mis actividades y comenzar mis deberes con tiempo."
+            $ s5_accion = "Avanzar 20 minutos en mis tareas al llegar a casa antes de revisar redes."
+        "Reaccionar con enojo cuando me critican":
+            $ s5_giro = "Escuchar con serenidad, hacer una pausa y responder con respeto."
+            $ s5_accion = "Respirar tres veces profundamente antes de contestar."
+        "Pensar 'no puedo' y compararme":
+            $ s5_giro = "Confiar en mis capacidades y ver errores como aprendizajes."
+            $ s5_accion = "Cambiar 'no puedo' por 'voy a intentarlo paso a paso'."
+        "Aislarme cuando mi familia quiere conversar":
+            $ s5_giro = "Mantener una actitud abierta y dispuesta a convivir."
+            $ s5_accion = "Salir de mi habitación para cenar y compartir mi día."
 
-    # 7
-    # show eee atacando
-    "EI monstruo hecha una masa verde pegajosa a Ygritte."
+    $ registrar_telemetry("S5_GIRO", s5_giro, "asertividad", +2, 5.0)
+    geo "Tu Giro de 180°: [s5_giro]"
+    geo "Acción de cambio: [s5_accion]"
+    $ s5_texto = renpy.input("¿Qué hábito deseas transformar esta semana?", default="", length=60)
+    show geo at pos_cen_hop
+    geo "¡Excelente decisión! Reconocer lo que podemos mejorar es el primer paso para crecer como persona."
 
-    # 8
-    # hide eee 
-    # show c atacada
-    "La masa verde se ha pegado a Ygritte."
-    eee "Con esto te aplastaré."
+    # Reflexiones comunitarias
+    geo "Camila dice: 'Decidí cambiar mi hábito de responder de mala gana a mis papás; tuve una semana más tranquila en casa.'"
+    geo "Mateo dice: 'Transformé mi pensamiento de no puedo por voy a intentarlo paso a paso y me sentí con menos miedo.'"
+    $ s5_aprendizaje = renpy.input("¿Cómo te sientes al tomar la iniciativa de cambiar?", default="", length=60)
 
-    #9
-    # show eee atacando
-    # show c atacada
-    eee "Umm... Ahora recuerdo que empataron en el juego de futbol,si fueras mejor y hubieras metido más goles hubieran ganado."
-    "Ygritte siente que la masa que le ha pegado se vuelve tensa. Ygritte dice:" 
+    # Compromiso semanal
+    geo "Esta semana: anota las conductas diferentes que realizaste, describe cómo te sentiste y practica tu rutina de relajación."
 
-    label Fase6Eleccion1_Inicio:
-        menu: 
-                #1
-                "Tienes envidia porque no puedes jugar... ni siquiera tienes pies.":
-                    pass
-                    
-                #2
-                "Ygritte sonríe y dice gracias por recordármelo, tienes razon puedo ser mejor.":
-                    pass
+    # Escalas finales
+    show geo at pos_cen_hop
+    geo "¡Felicitaciones por completar la Sesión 5! ¿Cómo te sientes después de la sesión?"
+    menu:
+        "Bien (8-10)":
+            $ registrar_telemetry("S5_ESCALA", "Bien", "amabilidad", +1, 5.0)
+        "Regular (5-7)":
+            $ registrar_telemetry("S5_ESCALA", "Regular", "asertividad", +1, 5.0)
+        "Mal (1-4)":
+            $ registrar_telemetry("S5_ESCALA", "Mal", "evitacion", +1, 5.0)
 
-                #3
-                "No responde pero piensa que es cierto lo que él dice... Ygritte dice para sí misma... lo siento.":
-                    pass
-                
-   
-    #10a
-    "La masa se envuelve en el cuerpo de Ygritte."
-    eee "Ah te crees muy lista, eres una de las mías, recuerdo que pensaste en hacer burla de tus compañeras para poder jugar tú, por eso estas pagando ahora. Ja ja ja ja ja, Ygritte me parece que eres una egoísta."
+    geo "¡Felicitaciones! Nos vemos en el próximo módulo para explorar el control emocional y la capacidad de disfrute."
+    narrator "AURA+ sube de nivel, cuida tu mente."
 
-    label Fase6Eleccion2_Inicio:
-        menu:
-            #1
-            "No responde, pero piensa que es cierto que él dice... Ygritte dice para sí misma... lo siento.":
-                #11b
-                "La masa verde empieza a apretar duramente a Ygritte" 
-
-            #2
-            "Tú lo has dicho, tú eres el egoísta.":
-                #11b
-                "La masa verde empieza a apretar duramente a Ygritte" 
-            
-            #3
-            "Eso parezco ¿no es así?":
-                #11a
-                "La masa se envuelve en el cuerpo de Ygritte." 
-               
-
-    #11 
-    eee "Ja! Deberías saberlo, tú no solo pareces... ERES!!!! Egoísta."
-
-    label Fase6Eleccion3_Inicio:
-        menu :
-            #1
-            "Quizá tienes razón":
-                #12b
-                "La masa se envuelve en el cuerpo de Ygritte."
-            #2
-            "Lo siento, lo siento! !":
-                #12c
-                "La masa verde empieza a apretar duramente a Ygritte y esta a punto de apoderarse de ella"
-            #3
-            "Pero no verde!":
-                #12c
-                "La masa verde empieza a apretar duramente a Ygritte y esta a punto de apoderarse de ella"
-    
-    #12 
-    eee "Eres egoísta y más fea por dentro que yo por fuera"
-
-    label Fase6Eleccion4_Inicio:
-        menu :
-            #1
-            "Seré egoísta pero nadie te gana en lo Horrible!":
-                #13c
-                "La masa empieza a  apretar duramente a Ygritte y está a punto de apoderarse de ella." 
-            #2
-            "Si tú lo dices.":
-                #13b
-                "La masa empieza a apretar duramente a Ygritte."
-            #3  
-            "Lo siento soy una mala persona":
-                #13c
-                "La masa empieza a apretar duramente a Ygritte y está a apunto de apoderarse de ella."
-
-    
-    #13
-    "El moustro ha cambiado de color!"
-    eee "Ummm
-    Sabes que a john no le interesas ni siquiera como amiga"
-   
-    label Fase6Eleccion5_Inicio:
-        menu :
-            #1
-            "Ygritte se siente triste y dice para sí misma: Lo sé.":
-                #13d
-                jump Fase6Fail
-            #2
-            "Perdón, ¿esta celosa?":
-                #13d
-                pass
-            #3
-            "No sabía que te importara tanto. Gracias.":
-                #14
-                jump Fase6Eleccion6_Inicio
-
-    #13d
-    label Fase6Fail:
-            "Ygritte ha sido atrapada por el moustro."                
-            "Pulsa OK para reiniciar."
-     
-            menu:
-                "OK":
-                    jump Fase6Eleccion1_Inicio 
-
-    #14
-    eee "No es que me importe, pero es que... 
-    Das lástima!"
-
-    label Fase6Eleccion6_Inicio:
-        menu:
-            #1
-            "Bueno.":
-                #15
-                pass
-            #2
-            "Baja la cabeza: Lo siento.":
-                #15a
-                "La masa se envuelve en el cuerpo de Ygritte."
-            
-            #3
-            "Pelea: Y a ti que te importa!":
-                #15a
-                "La masa empieza a apretar duramente a Ygritte."
-
-    #15
-    eee "Vaya que eres lenta, por eso nadie quiere ser tu amigo."
-
-    label Fase6Eleccion7_Inicio:
-        menu:
-            #1
-            "No sabía que te importara tanto.":
-                #16a
-                "La masa se envuelve en el cuerpo de Ygritte."
-
-            #2
-            "Lo sé.":
-                #16b
-                "La masa empieza a apretar duramente a Ygritte."
-        
-
-            #3
-            "Pelea: Hay sí, tú has de tener tantos amigos.":
-                #16b
-                "La masa empieza a apretar duramente a Ygritte."
-
-    #16
-    eee "¿Sabes que es lo peor? Así te vas a quedar sola!"
-
-    label Fase6Eleccion8_Inicio:
-        menu:
-            #1
-            "Cabeza baja: ya por favor.":
-                #17c
-                "La masa se envuelve en el cuerpo de Ygritte."
-            
-            #2
-            "Pelea: Ya cállate.":
-                #17c
-                "La masa se envuelve en el cuerpo de Ygritte."
-            
-            #3
-            "Posiblemente":
-                #17b
-                pass   
-            
-    #17a
-    "Ygritte, recuerda que los robots son inmunes a los insultos. "
-    eee "Eres tan aburrida que hasta yo me quiero ir de aquí. Ni siquiera te defiendes... vamos dime algo."
-
-    label Fase6Eleccion9_Inicio:
-        menu:
-            #1
-            "Pelea: No necesito ofenderte, con solo mirarte es suficiente.":
-                jump FinalFase6
-            #2
-            "No, no tengo intenciones de ofender a nadie.":
-                jump FinalFase6
-            #3
-            "Cabeza baja: no porque me harás daño.":
-                jump Fase6Fail
-            
-        
-                
-        
-      
-    
-
-
-    
+    $ exportar_progreso_csv()
+    jump Menu

@@ -1,154 +1,103 @@
+## ============================================================================
+## PARE | FASE 1 = S0: ENTRENAMIENTO PARA LA INTERACCIÓN EN EL SOFTWARE
+## ============================================================================
+## Basado en Script Aura+ Entrega a Ing.txt (Sección S0)
+## Personajes: Geo (guía), David (amigo), Director, Profesores (menciones)
+## ============================================================================
+
 label Fase1:
-    # 1
-    "Hola."
-    "Te damos la bienvenida a este proceso, el cual se ha elaborado para darte a conocer nuevas formas de afrontar tus problemas, asi como algunos pensamientos y sentimientos negativos"
-    "Sentimientos que a todo mundo nos Ilegan a aparecer en algunos momentos de nuestras vidas."
-    
-    # 2
-    # scene bg salon
-    # show c saluda
-    c "Hola, me llamo [NombreGuia]. Tengo 13 años, voy en secundaria y hace nada estuve exactamente en tu lugar. Completé todo esto y, la verdad, me sirvió tanto que me apunté para ser tu guía."
+    # Pregunta de género (se guarda en el perfil del jugador)
+    scene bg patio_escuela with fade
+    show geo at pos_cen_pop
+    geo "Antes de comenzar, cuéntame: ¿cómo te gustaría que me refiriera a ti?"
 
-    # 3
-    # show c piensa
-    c "Mira, los sentimientos negativos, tipo: el estrés, la preocupación, angustia o enojo. Pueden ser dificiles, pero ayuda mucho constrolarlos con tu respiración..."
+    menu:
+        "Mujer":
+            $ perfil_genero = "fem"
+            geo "Perfecto. Bienvenida al programa Aura+."
+        "Hombre":
+            $ perfil_genero = "masc"
+            geo "Perfecto. Bienvenido al programa Aura+."
+        "No binario":
+            $ perfil_genero = "neu"
+            geo "Perfecto. Bienvenide al programa Aura+."
 
-    # 4
-    # show c gracia
-    c "No soy todo palabras, Pues se logra al usar la respiración como una forma de relajación, hay muchas formas, pero en este caso una forma muy simple de relajarte"
-    # show c carismatico
-    c "Lo mejor de todo, no tendrás que pasar media hora escuchando al psicólogo mientras te cuenta algo..."
+    # Introducción al entorno escolar
+    narrator "La escuela tiene salones de clases, una cooperativa, dirección, baños y un patio de descanso."
+    narrator "Ya has estudiado aquí algunos años y se ha asignado un salón para el trabajo del taller Aura+."
 
-    # TODO continuar restructuracion y modernizacion del texto, refinar los 4 anteriores si es necesario
-    # 5
-    # show c apuntaDerecha at left
-    # show fase1grafico1 at right
-    c "La técnica se llama respiración en cuadro y se usa un cuadro imaginario con 4 pasos de 4 segundos cada uno."
-    
-    # TODO: 6
+    geo "Yo soy Geo y seré tu guía a lo largo de este programa."
 
-    # 7
-    # hide c
-    # hide fase1grafico1
-    c "Al terminar el video presiona \"continuar\""
+    # Presentación de personajes clave
+    geo "Mira por ahí. Ese es David, está en el patio platicando con otros niños. Él es tu amigo David."
+    geo "Ahí viene el Director caminando a su oficina."
+    geo "En el salón está el profesor de Matemáticas revisando unas hojas."
+    geo "Y en otra toma aparece la profesora de Historia dando clase."
 
-    # 8
-    # show c sonreir
-    c "Bien, ahora que ya conoces esta técnica, se recomienda que hagas el ciclo de respiraciones por 10 menos 20 veces, de esta manera te, relajaras completamente."
+    # Tutorial de movimiento
+    narrator "Podrás moverte libremente, mirar alrededor e interactuar con objetos y algunas de las diferentes personas que encuentres."
+    geo "Ahora empecemos con la sesión."
+    geo "Te puedes desplazar presionando W. Si quieres correr presiona Shift."
+    hide geo with dissolve
 
-    # 11
-    c "Acompañame al siguiente capítulo de esta sesión."
+    ## Interacción Point-and-Click: Entrada de la escuela
+    scene black with fade
+    narrator "Te encuentras afuera de la entrada principal de la escuela."
+    narrator "Busca la puerta brillante para entrar."
+    call screen entrada_escuela_exploration
 
-    # 12
-    # scene bg parque
-    # show c sonreir
-    # TODO: cambiar genero a neutro o crear palabras con diferente genero
-    c "Sabes, yo no soy muy tranquila, pero cuando aprendí a relajarme, pude enfrentar mejor a mis problemas.„"
+label transicion_entrada_aula:
+    scene bg salon_clases with fade
+    narrator "Cruzas la puerta y entras al salón de clases. Varios alumnos conversan en sus lugares."
 
-    # 13
-    # show c apuntaDerecha at left
-    c "Espera-!"
+    ## Interacción Point-and-Click: Pupitre
+    narrator "Dirígete a tu pupitre brillante para colocar tu mochila."
+    call screen aula_exploration
 
-    # 14
-    # show c sonreir at left
-    # show e dormir at right
-    c "Mira, quiero que conozcas a mi compañera [NombreEjemplar1]..."
+label encuentro_david:
+    scene bg salon_clases
+    narrator "Dejas tu mochila en el asiento y te sientas en tu lugar."
+    narrator "En ese instante, David se acerca, se da la vuelta y se sienta en el pupitre que está al frente tuyo."
 
-    # 15
-    # show c callar at left
-    c "Shh parece que esté dormida..."
+    show david at pos_der_hop
+    david "¡Qué onda! ¿Qué tal te fue con la tarea de matemáticas? Sí la hiciste, ¿no?"
 
-    # 16
-    # show c gritar at left
-    c "[NombreEjemplar1]!!!"
-     
-    # 17
-    # show c decepcion at left
-    c "Nada! No responde... creo que le tocaré el hombro para ver como esta."
+    menu:
+        "Sí, estaba muy fácil":
+            $ registrar_telemetry("S0_DAVID_TAREA", "Sí, estaba muy fácil", "asertividad", +2, 5.0)
+            show david at pos_der_hop
+            david "¡Qué crack! Ojalá a mí se me diera tan fácil. Me costó un montón entender las fórmulas."
 
-    # 18
-    # show c calma at left
-    # show e hablarIzquierda at right
-    e "Hola [NombreGuia], ¿Hace cuanto que estas aquí?"
+        "No le entendí… Le voy a pedir ayuda al profesor":
+            $ registrar_telemetry("S0_DAVID_TAREA", "No le entendí, pediré ayuda al profesor", "asertividad", +3, 5.0)
+            show david at pos_der_hop
+            david "Buena idea. A mí también me dio pena preguntar ayer, pero si tú vas, me acerco contigo."
 
-    # 19
-    # TODO: cambiar genero a neutro o crear palabras con diferente genero
-    c "Acaso no me escuchabas, te quiero presentar a una nueva compañera..."
+        "¡¿Había tarea?! No recuerdo que haya dejado":
+            $ registrar_telemetry("S0_DAVID_TAREA", "¿Había tarea? No recuerdo que haya dejado", "evitacion", +3, 5.0)
+            show david at pos_der
+            david "¡¿Cómo que no te acordabas?! Oye, no te descuides... sabes que me preocupas, ¿va?"
 
-    # 20
-    # show c sonreir at left
-    # show e saluda at right
-    e "Hola! Soy [NombreGuia], Mucho gusto!"
+    # Diálogo de cierre de David
+    show david at pos_der
+    david "Uff, espero que los temas siguientes no estén tan difíciles como este último."
 
-    # 21
-    # show c callar at left
-    # show e hablarIzquierda at right
-    c "¿Estabas dormida [NombreGuia]?"
+    narrator "En ese momento entra el profesor de matemáticas al salón. Todos los alumnos guardan silencio y abren sus cuadernos."
+    show david at pos_der_hop
+    david "Ya viene el profe. Lo platicamos en el recreo, ¿ok?"
 
-    # 22
-    # show c calma at left
-    # show e explicar at right
-    e "No solo practicaba una técnica que uso para estar en contacto conmigo misma, le llaman mindfulness o atención plena."
+    hide david with dissolve
 
-    # 23
-    # show c callar at left
-    # show e hablarIzquierda at right
-    c "Ah! Te veías muy tranquila y relajada, quizá eso nos pueda servir, ¿Podrías explicamos tu técnica? Por favor."
+    # Conclusión del prólogo S0
+    scene black with fade
+    narrator "Has completado satisfactoriamente el PRÓLOGO: S0 Entrenamiento en el software."
 
-    # 24
-    # show c explicar at left
-    # show e sonreir at right
-    c "Claro, aunque no la domine de un día otro, cada vez es mejor y me ha ayudado a disminuir el estrés, a descansar y evitar sentimientos y pensamientos negativos."
+    show geo at pos_cen_hop
+    geo "¡Excelente trabajo! Has dominado el manejo del software y la toma de decisiones."
+    geo "¿Deseas continuar directamente al BLOQUE 1 (S1 Introducción a AURA+) o regresar al menú principal?"
 
-    # 25
-    # show c sonreir at left
-    # show e calma at right
-    c "Muy bien, enséñanos por favor."
-
-    # 26
-    # show c calma at left
-    # show e explicarAlt at right
-    e "En primer lugar, siéntate o acuéstate y concéntrate en como entra y sale el aire mientras respiras."
-
-    # 27
-    # show e explicar at right
-    e "Ahora date cuenta de cualquier otra cosa que siente tu cuerpo, su posición, la ropa, el viento, cualquier cosa que tu cuerpo este sintiendo."
-
-    # 28
-    # show e hablarIzquierda at right
-    e "Solo siente, evita pensar en nada más solo en tu cuerpo, si llega un pensamiento, reconoce que ha llegado y déjalo ir."
-    # show e explicar at right
-    e "Y permanece consciente solo de tu cuerpo, respiración y de este momento, solo de esto."
-
-    # 29
-    c "Mantente así por un par de minutos solo consciente del aquí y del ahora."
-    # show e sonreir at right
-    # TODO: Sequencia?
-    c "Si gustas ahora, cierra tus ojos y enfócate en ti."
-    
-    # 30
-    # show c estirar at left
-    # show e aires at right
-    c "Vaya, me siento muy relajada. La técnica de Iselle es muy buena."
-
-    # 31
-    # hide e
-    # show c calma at center
-    c "Ahora que 10 recuerdo, Iselle me pidió que te dijera que esta técnica la puedes practicar mientras haces casi cualquier cosa, el secreto está en ser consciente de 10 que estás haciendo, por ejemplo: -Pon atención a tu respiración y tú alrededor cuando vas de pasajero en vehículos móviles."
-
-    # 32
-    c "-Antes de dormir y al despertar toma un respiro y usa la técnica, en lugar de que tu mente se preocupe de 10 que pasara en el día, dirige la atención a tu respiración. -En las actividades que normalmente haces sin pensar o apresurado, por ejemplo al lavarte las manos o cepillarte los dientes, concéntrate en la experiencia de hacerlo, como se siente el agua, el movimiento de tus manos, etc."
-
-    # 33
-    c "-Usa eventos cotidianos como contestar el teléfono, sentarte en tu banca, abrir una puerta, como algo que te recuerde sobre 10 que estás haciendo, obsérvate haciendo ese evento. -Enfócate en tu comida, en lugar de ver W o platicar con alguien mientras te alimentas. -Has varios altos durante el día y enfócate en ti misma y en tu respiración por un par de minutos."
-
-    # 34
-    # show c sonreir
-    c "Bien! EI día de hoy vimos la primera técnica para lidiar con problemas y situaciones incomodas, la relajación, es algo básico que puedes usar durante tu vida como una herramienta de apoyo en muchas situaciones, la relajación actúa sobre tu cuerpo y libera tu mente para tener pensamientos y criterios más claros."
-
-    # 35
-    # show c celebrar
-    c "Es todo por el día de hoy, recuerda comenzar a usar estas técnicas, veras que serán de bastante utilidad. Te espero en la próxima sesión."
-
-    # hide c
-    jump Finale1
+    menu:
+        "Continuar al Bloque 1: S1 Introducción a AURA+":
+            jump Fase2
+        "Volver al Menú Principal":
+            jump Menu

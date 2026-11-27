@@ -352,29 +352,25 @@ style navigation_button_text:
 
 screen main_menu():
 
-    ## This ensures that any other menu screen is replaced.
+    ## Pantalla principal suplantada con inicio.jpg (Recursos_graficos)
     tag menu
 
-    add gui.main_menu_background
+    add "bg inicio"
 
-    ## This empty frame darkens the main menu.
-    frame:
-        style "main_menu_frame"
+    ## Botón para comenzar: estilo personalizado tipo AURA+
+    button:
+        align (0.5, 0.90)
+        xsize 320
+        ysize 70
+        background Solid("#7aa5c4dd")
+        hover_background Solid("#38bdf8")
+        action Start()
 
-    ## The use statement includes another screen inside this one. The actual
-    ## contents of the main menu are in the navigation screen.
-    use navigation
-
-    if gui.show_name:
-
-        vbox:
-            style "main_menu_vbox"
-
-            text "[config.name!t]":
-                style "main_menu_title"
-
-            text "[config.version]":
-                style "main_menu_version"
+        text "Comenzar":
+            align (0.5, 0.5)
+            size 26
+            bold True
+            color "#0b2536"
 
 
 style main_menu_frame is empty

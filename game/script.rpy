@@ -17,44 +17,12 @@ define Profesor = "Profesor"
 define prof = Character(Profesor)
 
 label start:
-    # scene bg vacio
-    menu:
-        "Genero"
-
-        "Mujer.":
-            $ genero = fem
-            "[genero.suj]"
-
-        "Hombre.":
-            $ genero = masc
-            "[genero.suj]"
-
-        "No Binario.":
-            $ genero = neu
-            "[genero.suj]"
+    jump Menu
 
 label Menu:
-    # scene bg vacio
-    menu:
-        "Capitulo?"
-
-        "1.":
-            jump Fase1
-
-        "2.":
-            jump Fase2
-
-        "3.":
-            jump Fase3
-
-        "4.":
-            jump Fase4
-
-        "5.":
-            jump Fase5
-
-        "6.":
-            jump Fase6
+    # Menú principal personalizado (adaptado a 1920x1080)
+    call screen menu_principal_screen
+    jump Menu
 
 label Finale1:
     jump Menu
@@ -69,6 +37,10 @@ label Finale4:
     jump Menu
     
 label Finale5:
+    jump Menu
+
+label FinalFase6:
+    "Has completado la Fase 6."
     jump Menu
 
 # Acciones de Guia:
