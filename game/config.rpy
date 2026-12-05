@@ -1,6 +1,8 @@
 ## ============================================================================
 ## PARE | CONFIGURACIÓN BASE Y PERSONAJES
 ## ============================================================================
+## Ruta: game/config.rpy
+## Descripción: Define colores, personajes, imágenes y transformaciones base.
 ## Proyecto: PARE (Programa de Acompañamiento y Regulación Emocional)
 ## Personajes: Únicamente del documento Script Aura+ Entrega a Ing.txt
 ## ============================================================================
@@ -26,7 +28,7 @@ define protagonista = Character("Protagonista", color="#f97316")
 ## ----------------------------------------------------------------------------
 ## 3. IMÁGENES DE PERSONAJE Y FONDOS
 ## ----------------------------------------------------------------------------
-## Personajes (imágenes de Sprint/Personajes, copiadas a game/gui/characters/)
+## Personajes
 image geo = "gui/characters/geo.png"
 image david = "gui/characters/david.png"
 image protagonista = "gui/characters/protagonista.png"
@@ -45,21 +47,11 @@ image bg vista_aerea = im.Scale("gui/backgrounds/vista_aerea.jpg", 1920, 1080)
 image bg inicio = "gui/backgrounds/inicio.jpg"
 image bg menu = "gui/backgrounds/menu.jpg"
 image bg perfil = "gui/backgrounds/perfil_pantalla.jpg"
-image bg minijuego = "gui/backgrounds/minijuego_pantalla.jpg"
-
-## ----------------------------------------------------------------------------
-## 3b. PRECARGA DE IMÁGENES DEL CUADRADO 4x4
-## ----------------------------------------------------------------------------
-## Se precargan las 18 imágenes en memoria para que el minijuego no tenga
-## que leerlas del disco en cada tap (evita la pausa al cambiar de frame).
-init python:
-    IMAGENES_4X4 = [Image("gui/minijuego_4x4/{}.jpg".format(n)) for n in range(6, 24)]
 
 ## ----------------------------------------------------------------------------
 ## 4. TRANSFORMACIONES ATL COMBINADAS (posición + animación)
 ## ----------------------------------------------------------------------------
-## Nota: En Ren'Py, "at" acepta transformaciones, no tuplas. Por eso se
-## definen transformaciones que incluyen la posición y la animación juntas.
+## Transformaciones que incluyen la posición y la animación juntas.
 
 ## Posición centro + pop_in
 transform pos_cen_pop:

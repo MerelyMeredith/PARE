@@ -1,4 +1,7 @@
-﻿define NombreGuia = "GUIA"
+﻿# Ruta: game/script.rpy
+# Descripción: Define personajes base y el punto de entrada de la aplicación.
+
+define NombreGuia = "GUIA"
 define c = Character(NombreGuia)
 
 define NombreEjemplar1 = "EJEMPLAR1"
@@ -20,7 +23,6 @@ label start:
     jump Menu
 
 label Menu:
-    # Menú principal personalizado (adaptado a 1920x1080)
     call screen menu_principal_screen
     jump Menu
 

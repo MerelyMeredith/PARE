@@ -1,99 +1,105 @@
-## ============================================================================
-## PARE | MENÚ PRINCIPAL (usa menu.jpg de Recursos_graficos)
-## ============================================================================
-## Botones transparentes sobre los botones dibujados + botón 07 adicional.
-## ============================================================================
+## Ruta: game/screens/menu_principal_screen.rpy
+## Descripción: Presenta el menú principal y los accesos a sesiones del paciente.
+
+default psicologo_logo_taps = 0
+default psicologo_logo_last_tap = 0.0
+
+init python:
+    import time
+
+    def registrar_tap_logo_aura():
+        ahora = time.monotonic()
+        if ahora - store.psicologo_logo_last_tap > 2.5:
+            store.psicologo_logo_taps = 0
+
+        store.psicologo_logo_last_tap = ahora
+        store.psicologo_logo_taps += 1
+
+        if store.psicologo_logo_taps == 3:
+            store.psicologo_logo_taps = 0
+            renpy.show_screen("psicologo_hub")
+
 
 screen menu_principal_screen():
     tag menu
     modal True
     zorder 100
 
-    add "bg menu"
+    add Solid("#000000")
 
-    ## PERFIL
-    button:
-        pos (200, 530)
-        xsize 570
-        ysize 90
-        background None
-        hover_background Solid("#ffffff22")
-        action Show("profile_screen")
+    frame:
+        xpos 0
+        ypos 0
+        xsize int(config.screen_width * 0.32)
+        ysize config.screen_height
+        background "#292929"
 
-    ## Mini juegos
-    button:
-        pos (200, 700)
-        xsize 570
-        ysize 190
-        background None
-        hover_background Solid("#ffffff22")
-        action Show("minigame_selector")
-
-    ## Fases numeradas (grid 2x3 dibujado)
-    button:
-        pos (1230, 350)
-        xsize 170
-        ysize 90
-        background None
-        hover_background Solid("#ffffff33")
-        action Jump("Fase1")
+    text "AURA+":
+        xpos int(config.screen_width * 0.055)
+        ypos int(config.screen_height * 0.25)
+        xsize int(config.screen_width * 0.23)
+        text_align 0.5
+        font "fonts/comicz.ttf"
+        size int(config.screen_height * 0.105)
+        color "#ffffff"
 
     button:
-        pos (1470, 350)
-        xsize 170
-        ysize 90
+        xpos int(config.screen_width * 0.055)
+        ypos int(config.screen_height * 0.25)
+        xsize int(config.screen_width * 0.23)
+        ysize int(config.screen_height * 0.12)
         background None
-        hover_background Solid("#ffffff33")
-        action Jump("Fase2")
+        action Function(registrar_tap_logo_aura)
 
-    button:
-        pos (1230, 510)
-        xsize 170
-        ysize 90
-        background None
-        hover_background Solid("#ffffff33")
-        action Jump("Fase3")
+    textbutton "PERFIL":
+        xpos int(config.screen_width * 0.022)
+        ypos int(config.screen_height * 0.51)
+        xsize int(config.screen_width * 0.275)
+        ysize int(config.screen_height * 0.12)
+        background AlphaMask(Solid("#a0a0a0"), Frame("gui/button/choice_idle_background.png", gui.choice_button_borders))
+        hover_background AlphaMask(Solid("#c1c1c1"), Frame("gui/button/choice_idle_background.png", gui.choice_button_borders))
+        text_size int(config.screen_height * 0.025)
+        text_color "#202020"
+        text_hover_color "#111111"
+        action Show("perfil_paciente")
 
-    button:
-        pos (1470, 510)
-        xsize 170
-        ysize 90
-        background None
-        hover_background Solid("#ffffff33")
-        action Jump("Fase4")
+    textbutton "HERRAMIENTAS":
+        xpos int(config.screen_width * 0.022)
+        ypos int(config.screen_height * 0.66)
+        xsize int(config.screen_width * 0.275)
+        ysize int(config.screen_height * 0.12)
+        background AlphaMask(Solid("#a0a0a0"), Frame("gui/button/choice_idle_background.png", gui.choice_button_borders))
+        hover_background AlphaMask(Solid("#c1c1c1"), Frame("gui/button/choice_idle_background.png", gui.choice_button_borders))
+        text_size int(config.screen_height * 0.025)
+        text_color "#202020"
+        text_hover_color "#111111"
+        action Show("herramientas_paciente")
 
-    button:
-        pos (1230, 670)
-        xsize 170
-        ysize 90
-        background None
-        hover_background Solid("#ffffff33")
-        action Jump("Fase5")
-
-    button:
-        pos (1470, 670)
-        xsize 170
-        ysize 90
-        background None
-        hover_background Solid("#ffffff33")
-        action Jump("Fase6")
-
-    ## Fase 7 (botón adicional abajo del grid)
-    textbutton "07":
-        pos (1350, 800)
-        xsize 170
-        ysize 70
-        background "#7aa5c4"
-        hover_background "#38bdf8"
-        text_size 24
-        text_bold True
-        text_color "#0b2536"
-        action Jump("Fase7")
-
-    ## Salir
-    textbutton "Salir":
-        pos (1790, 1020)
-        text_size 16
-        text_color "#64748b"
-        text_hover_color "#f87171"
+    textbutton "SALIR":
+        xpos 0
+        ypos int(config.screen_height * 0.90)
+        xsize int(config.screen_width * 0.085)
+        ysize int(config.screen_height * 0.075)
+        background AlphaMask(Solid("#a0a0a0"), Frame("gui/button/choice_idle_background.png", gui.choice_button_borders))
+        hover_background AlphaMask(Solid("#c1c1c1"), Frame("gui/button/choice_idle_background.png", gui.choice_button_borders))
+        text_size int(config.screen_height * 0.02)
+        text_color "#202020"
+        text_hover_color "#111111"
         action Quit(confirm=True)
+
+    for index, clave in enumerate(SESIONES_PARE):
+        $ x = int(config.screen_width * (0.40 + index * 0.04))
+        $ y = int(config.screen_height * (0.25 + index * 0.105))
+
+        textbutton "[clave.upper()]":
+            xpos x
+            ypos y
+            xsize int(config.screen_width * 0.30)
+            ysize int(config.screen_height * 0.082)
+            background AlphaMask(Solid("#999999"), Frame("gui/button/choice_idle_background.png", gui.choice_button_borders))
+            hover_background AlphaMask(Solid("#c1c1c1"), Frame("gui/button/choice_idle_background.png", gui.choice_button_borders))
+            text_size int(config.screen_height * 0.024)
+            text_color "#202020"
+            text_hover_color "#111111"
+            text_xalign 0.08
+            action [SetVariable("sesion_a_cargar", clave), Jump("cargar_sesion")]

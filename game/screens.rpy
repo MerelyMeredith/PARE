@@ -239,6 +239,7 @@ screen quick_menu():
 
     ## Ensure this appears on top of other screens.
     zorder 100
+    key "game_menu" action NullAction()
 
     if quick_menu:
 
@@ -261,7 +262,7 @@ screen quick_menu():
 init python:
     config.overlay_screens.append("quick_menu")
 
-default quick_menu = True
+default quick_menu = False
 
 style quick_menu is hbox
 style quick_button is default
@@ -304,10 +305,6 @@ screen navigation():
         else:
 
             textbutton _("History") action ShowMenu("history")
-
-            textbutton _("Save") action ShowMenu("save")
-
-        textbutton _("Load") action ShowMenu("load")
 
         textbutton _("Preferences") action ShowMenu("preferences")
 
@@ -1519,6 +1516,7 @@ screen quick_menu():
     variant "touch"
 
     zorder 100
+    key "game_menu" action NullAction()
 
     if quick_menu:
 
