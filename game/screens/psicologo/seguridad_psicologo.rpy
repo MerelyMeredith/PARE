@@ -155,7 +155,7 @@ screen seguridad_psicologo():
     modal True
     zorder 230
 
-    use aura_window_base("SEGURIDAD", "bg consultorio")
+    use aura_window_base("", "bg consultorio")
 
     frame:
         xpos int(config.screen_width * 0.35)
@@ -171,7 +171,7 @@ screen seguridad_psicologo():
             spacing 20
 
             if psicologo_pin_modo == "ingresar":
-                text "Acceso al módulo del psicólogo" size 32 bold True color "#ffffff" xalign 0.5
+                text "Acceso" size 32 bold True color "#ffffff" xalign 0.5
                 text "Ingresa tu PIN de 4 dígitos" size 22 color "#d1d1d1" xalign 0.5
             elif psicologo_pin_modo == "nuevo":
                 text "Cambio obligatorio de PIN" size 32 bold True color "#ffffff" xalign 0.5

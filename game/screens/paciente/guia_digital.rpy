@@ -79,8 +79,7 @@ screen guia_digital():
                 xsize int(config.screen_width * 0.205)
                 spacing 10
                 text "Guía Digital" size 30 bold True color "#ffffff"
-                text "Participante: [persistent.nombre if persistent.nombre else 'Participante']" size 17 color "#bdbdbd"
-                text "Aquí ves tus textos personales. Las selecciones y escalas quedan para el psicólogo." size 16 color "#bdbdbd"
+                text "Tu nombre: [persistent.nombre if persistent.nombre else '']" size 17 color "#bdbdbd"
 
                 for nombre, prefijos in GUIA_SECCIONES:
                     textbutton nombre:
