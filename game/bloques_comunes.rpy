@@ -1,41 +1,28 @@
 # Bloques compartidos por todas las sesiones
-# Archivo: bloques_comunes.rpy
-
-define voz = Character("Voz en off")
-define camila = Character("Camila")
-define mateo = Character("Mateo")
-define sofia = Character("Sofía")
-
-# Fondos disponibles en el proyecto.
-image bg calle = "gui/backgrounds/entrada_escuela.jpg"
-image bg escuela = "gui/backgrounds/vista_aerea.jpg"
-image bg patio = Transform("images/Patio_PAC.png", xysize=(1920, 1080))
-image bg salon = "gui/backgrounds/salon_clases.jpg"
-image bg salon_tutorial = Transform("images/salon_clases_pointandclick.png", xysize=(1920, 1080))
-image bg pizarron = "gui/backgrounds/pizarron.jpg"
-image bg jardin = "gui/backgrounds/jardin.jpg"
+# Ruta: game/bloques_comunes.rpy
+# Descripción: Reúne diálogos y actividades reutilizados por las sesiones.
 
 # Pendiente S0: fondos con objeto, puerta y pupitre resaltados; los botones táctiles son temporales.
 # Pendiente S2-S6: sprites de Camila, Mateo y Sofía; sus diálogos se conservan sin imagen.
 
 label intro_aura:
-    scene black with fade
+    scene black
     centered "{size=+20}AURA+ sube de nivel, cuida tu mente.{/size}"
     return
 
 label cierre_aura:
-    scene black with fade
+    scene black
     centered "{size=+20}+1000 de AURA.\nAURA+ sube de nivel, cuida tu mente.{/size}"
     return
 
 label escala_inicial(sesion):
-    scene bg pizarron with fade
+    scene bg pizarron
     call screen escala("¿Cómo te sientes antes de iniciar la sesión? (1 - Mal, 10 - Bien)")
     $ guardar(sesion + "_animo_inicial", _return)
     return
 
 label evaluacion_final(sesion):
-    scene bg pizarron with fade
+    scene bg pizarron
     call screen escala('¿Cómo te sientes después de la sesión? (1 - Mal, 10 - Bien)')
     $ guardar(sesion + "_final_1", _return)
     call screen escala('¿Han sido claros los contenidos de hoy?')
@@ -47,8 +34,7 @@ label evaluacion_final(sesion):
     return
 
 label respiracion_natural:
-    scene bg jardin with fade
-    show geo at pos_cen
+    scene bg jardin
     geo "Para comenzar, iniciaremos concentrándonos en nuestro cuerpo y en la manera como respiramos. Lleva tus manos suavemente hacia el abdomen y cierra los ojos."
     pause 3.0
     geo "Siente el contacto de tus manos y concéntrate únicamente en el aire que entra y sale de ti."
@@ -66,8 +52,7 @@ label respiracion_natural:
     return
 
 label relajacion_s2:
-    scene bg jardin with fade
-    show geo at pos_cen
+    scene bg jardin
     geo "Ubícate en una posición cómoda. Cierra suavemente los ojos o mantén la mirada en un punto fijo. Respira profundamente..."
     geo "Manos: Empuña fuertemente tus dedos y aprieta tus manos con fuerza... tensiona, tensiona... ahora relaja ."
     pause 5.0
@@ -89,8 +74,7 @@ label relajacion_s2:
     return
 
 label relajacion_s3:
-    scene bg jardin with fade
-    show geo at pos_cen
+    scene bg jardin
     geo "Ubícate en una posición cómoda. Cierra suavemente los ojos y concéntrate en tu respiración..."
     geo "Manos: Empuña fuertemente tus dedos y aprieta tus manos con fuerza... tensiona, tensiona... ahora relaja."
     pause 5.0
@@ -110,8 +94,7 @@ label relajacion_s3:
     return
 
 label relajacion_s45:
-    scene bg jardin with fade
-    show geo at pos_cen
+    scene bg jardin
     geo "Ubícate en una posición cómoda. Cierra suavemente los ojos o mantén la mirada en un punto fijo. Respira profundamente..."
     geo "Manos: Empuña fuertemente tus dedos y aprieta tus manos con fuerza... tensiona, tensiona... ahora relaja ."
     pause 5.0
@@ -132,8 +115,7 @@ label relajacion_s45:
     return
 
 label entrenamiento_autogeno:
-    scene bg jardin with fade
-    show geo at pos_cen
+    scene bg jardin
     geo "Bienvenido(a) a esta pausa de relajación. Hoy realizaremos el Entrenamiento Autógeno, una técnica especial para liberar la tensión de tu cuerpo a través de la concentración y el calor reparador."
     geo "Busca una postura completamente cómoda, ya sea acostado(a) o reclinado(a) en tu asiento. Cierra suavemente los ojos o mantén la mirada fija en la pantalla."
     geo "Comienza realizando tres respiraciones profundas por la nariz... Inhala despacio... y exhala liberando todo el aire..."

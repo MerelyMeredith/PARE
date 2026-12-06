@@ -33,9 +33,6 @@ android.json
 /android-build/
 *.apk
 
-# Telemetry exports (datos de prueba)
-/progreso_*.csv
-
 # Scripts temporales de extraccion
 /extraer_docx.py
 

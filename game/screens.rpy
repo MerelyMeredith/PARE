@@ -110,9 +110,10 @@ screen say(who, what):
         text what id "what"
 
 
-    ## If there's a side image, display it above the text. Do not display on the
-    ## phone variant - there's no room.
-    if not renpy.variant("small"):
+    ## Keep the speaker portrait beside dialogue, scaled down on small screens.
+    if renpy.variant("small"):
+        add SideImage() xalign 0.0 yalign 1.0 zoom 0.3
+    else:
         add SideImage() xalign 0.0 yalign 1.0
 
 
@@ -354,20 +355,13 @@ screen main_menu():
 
     add "bg inicio"
 
-    ## Botón para comenzar: estilo personalizado tipo AURA+
-    button:
+    textbutton "Comenzar":
+        style "aura_pill_button"
+        text_style "aura_pill_button_text"
         align (0.5, 0.90)
         xsize 320
         ysize 70
-        background Solid("#7aa5c4dd")
-        hover_background Solid("#38bdf8")
         action Start()
-
-        text "Comenzar":
-            align (0.5, 0.5)
-            size 26
-            bold True
-            color "#0b2536"
 
 
 style main_menu_frame is empty
@@ -747,7 +741,6 @@ screen preferences():
                     label _("Skip")
                     textbutton _("Unseen Text") action Preference("skip", "toggle")
                     textbutton _("After Choices") action Preference("after choices", "toggle")
-                    textbutton _("Transitions") action InvertSelected(Preference("transitions", "toggle"))
 
                 ## Additional vboxes of type "radio_pref" or "check_pref" can be
                 ## added here, to add additional creator-defined preferences.
