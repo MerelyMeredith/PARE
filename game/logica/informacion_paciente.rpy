@@ -1,8 +1,8 @@
 ## ============================================================================
-## PARE | INFORMACIÓN DEL PARTICIPANTE
+## PARE | INFORMACIÓN DEL PACIENTE
 ## ============================================================================
 ## Ruta: game/logica/informacion_paciente.rpy
-## Descripción: Gestiona los datos del perfil y las puntuaciones del participante.
+## Descripción: Gestiona los datos del perfil 
 
 ## ----------------------------------------------------------------------------
 ## 1. VARIABLES DEL PERFIL

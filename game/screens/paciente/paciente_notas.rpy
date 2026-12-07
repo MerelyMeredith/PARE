@@ -43,7 +43,7 @@ screen paciente_notas():
     zorder 220
     default nota = ""
 
-    use aura_window_base("PARTICIPANTE")
+    use aura_window_base("")
 
     $ notas_paciente = getattr(persistent, "notas_paciente", None) or []
     $ total_notas = len(notas_paciente)

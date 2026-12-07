@@ -6,7 +6,7 @@ screen herramientas_paciente():
     modal True
     zorder 220
     add "bg salon"
-    use aura_window_base("PARTICIPANTE", Solid("#00000000"))
+    use aura_window_base("", Solid("#00000000"))
 
     frame:
         xpos int(config.screen_width * 0.35)

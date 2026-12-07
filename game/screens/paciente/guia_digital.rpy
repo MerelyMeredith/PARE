@@ -62,7 +62,7 @@ screen guia_digital():
     zorder 220
     default seccion_activa = "Introducción"
 
-    use aura_window_base("PARTICIPANTE", "bg salon_clases")
+    use aura_window_base("", "bg salon_clases")
 
     frame:
         xpos int(config.screen_width * 0.35)
