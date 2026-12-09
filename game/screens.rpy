@@ -1,4 +1,4 @@
-﻿################################################################################
+################################################################################
 ## Initialization
 ################################################################################
 
@@ -97,6 +97,12 @@ style frame:
 
 screen say(who, what):
 
+    ## Keep the speaker portrait behind the dialogue box, scaled down on small screens.
+    if renpy.variant("small"):
+        add SideImage() xalign 0.0 yalign 1.0 zoom 0.3
+    else:
+        add SideImage() xalign 0.0 yalign 1.0
+
     window:
         id "window"
 
@@ -108,13 +114,6 @@ screen say(who, what):
                 text who id "who"
 
         text what id "what"
-
-
-    ## Keep the speaker portrait beside dialogue, scaled down on small screens.
-    if renpy.variant("small"):
-        add SideImage() xalign 0.0 yalign 1.0 zoom 0.3
-    else:
-        add SideImage() xalign 0.0 yalign 1.0
 
 
 ## Make the namebox available for styling through the Character object.
